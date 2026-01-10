@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Srineet Srigiri - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;500;600;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #f9fbff;
+            --bg-accent: #eef4ff;
+            --ink: #0f1d1a;
+            --muted: #4b5b57;
+            --card: rgba(255, 255, 255, 0.88);
+            --border: rgba(15, 29, 26, 0.12);
+            --teal: #0f766e;
+            --amber: #b45309;
+            --shadow: 0 20px 60px rgba(15, 29, 26, 0.12);
+            --glow: 0 0 0 1px rgba(15, 118, 110, 0.08), 0 18px 40px rgba(15, 118, 110, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Sora", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 12% 12%, #ffffff 0%, transparent 55%),
+                radial-gradient(circle at 85% 10%, #edf3ff 0%, transparent 45%),
+                linear-gradient(180deg, var(--bg) 0%, var(--bg-accent) 55%, #f3f6fb 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 70% 20%, rgba(15, 118, 110, 0.12), transparent 55%);
+            opacity: 0.55;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        #threejs-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.55;
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .hero {
+            padding: 72px 0 40px;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 0.28em;
+            font-size: 0.72rem;
+            color: var(--muted);
+            margin: 0 0 16px;
+        }
+
+        h1, h2, h3 {
+            font-family: "Fraunces", "Times New Roman", serif;
+            margin: 0;
+        }
+
+        h1 {
+            font-size: clamp(2.6rem, 4vw, 3.8rem);
+            line-height: 1.05;
+            margin-bottom: 14px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--muted);
+            margin: 0 0 24px;
+        }
+
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .btn.primary {
+            background: var(--teal);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 14px 30px rgba(15, 118, 110, 0.25);
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--ink);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px rgba(15, 29, 26, 0.16);
+        }
+
+        .meta {
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        .hero-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 26px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin: 18px 0;
+        }
+
+        .stat {
+            padding: 12px;
+            border-radius: 14px;
+            background: rgba(15, 118, 110, 0.08);
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pill {
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(180, 83, 9, 0.12);
+            color: var(--amber);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .nav {
+            margin-top: 36px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 28px;
+            font-size: 0.95rem;
+        }
+
+        .nav a {
+            color: var(--ink);
+            text-decoration: none;
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--teal);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.2s ease;
+        }
+
+        .nav a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        main {
+            padding-bottom: 60px;
+        }
+
+        .section {
+            margin-top: 60px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 36px;
+            box-shadow: var(--shadow);
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .section p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+        }
+
+        .skill-card {
+            padding: 18px;
+            border-radius: 18px;
+            background: #fff;
+            border: 1px solid rgba(15, 29, 26, 0.08);
+        }
+
+        .skill-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .timeline {
+            display: grid;
+            gap: 22px;
+        }
+
+        .role {
+            position: relative;
+            padding-left: 26px;
+            border-left: 2px solid rgba(15, 118, 110, 0.25);
+        }
+
+        .role::before {
+            content: "";
+            position: absolute;
+            left: -7px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--teal);
+        }
+
+        .role h3 {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        .role time {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .role ul {
+            margin: 12px 0 0;
+            padding-left: 18px;
+            color: var(--muted);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            padding: 20px;
+            border-radius: 18px;
+            background: #fff;
+            border: 1px solid rgba(15, 29, 26, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 24px rgba(15, 29, 26, 0.14);
+        }
+
+        .project-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .edu-grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .edu-card {
+            padding: 18px;
+            border-radius: 18px;
+            background: #fff;
+            border: 1px solid rgba(15, 29, 26, 0.08);
+        }
+
+        .resume-cta {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .contact-card {
+            padding: 16px;
+            border-radius: 16px;
+            background: #fff;
+            border: 1px solid rgba(15, 29, 26, 0.08);
+        }
+
+        .tilt {
+            transform-style: preserve-3d;
+            box-shadow: var(--shadow);
+            transition: box-shadow 0.2s ease;
+        }
+
+        .tilt:hover {
+            box-shadow: var(--glow);
+        }
+
+        .shine {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shine::after {
+            content: "";
+            position: absolute;
+            inset: -120% -40% auto -40%;
+            height: 200%;
+            background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.55) 45%, transparent 60%);
+            transform: translateX(-120%);
+            transition: transform 0.8s ease;
+            pointer-events: none;
+        }
+
+        .shine:hover::after {
+            transform: translateX(120%);
+        }
+
+        .reveal-ready .reveal,
+        .reveal-ready .reveal-item {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal-ready .reveal.is-visible,
+        .reveal-ready .reveal-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            padding: 30px 0 50px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        @media (max-width: 900px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero {
+                padding-top: 56px;
+            }
+
+            .section {
+                padding: 26px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="threejs-canvas"></canvas>
+    <div class="page">
+        <header class="hero">
+            <div class="container">
+                <div class="hero-inner">
+                    <div>
+                        <p class="eyebrow">Portfolio</p>
+                        <h1>Srineet Srigiri</h1>
+                        <p class="subtitle">Health Informaticist | Data Analyst | Computational Biologist</p>
+                        <div class="cta-row">
+                            <a href="#projects" class="btn primary">View Projects</a>
+                            <a href="#contact" class="btn ghost">Contact</a>
+                        </div>
+                        <p class="meta">Based in Boston, MA - Focused on analytics, clinical systems, and healthcare insights.</p>
+                    </div>
+                    <div class="hero-card tilt reveal">
+                        <h3>Impact Highlights</h3>
+                        <p class="meta">End-to-end analytics, reporting, and data platform delivery.</p>
+                        <div class="stats">
+                            <div class="stat">
+                                <strong data-count="2500" data-format="k" data-suffix="+">2.5k+</strong>
+                                <span>reports automated</span>
+                            </div>
+                            <div class="stat">
+                                <strong data-count="86" data-suffix="%">86%</strong>
+                                <span>ML model accuracy</span>
+                            </div>
+                            <div class="stat">
+                                <strong data-count="96" data-suffix="%">96%</strong>
+                                <span>sleep algorithm accuracy</span>
+                            </div>
+                            <div class="stat">
+                                <strong data-count="6" data-suffix="%">6%</strong>
+                                <span>query speed boost</span>
+                            </div>
+                        </div>
+                        <div class="pill-row">
+                            <span class="pill">AWS</span>
+                            <span class="pill">HL7/FHIR</span>
+                            <span class="pill">Tableau</span>
+                            <span class="pill">Python</span>
+                        </div>
+                    </div>
+                </div>
+                <nav class="nav">
+                    <a href="#about">About</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#education">Education</a>
+                    <a href="#resume">Resume</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="container">
+            <section id="about" class="section reveal">
+                <h2>About Me</h2>
+                <p>I am a Health Informaticist with expertise in data analytics, health information systems, and clinical standards. Passionate about leveraging technology to improve healthcare outcomes.</p>
+            </section>
+
+            <section id="skills" class="section reveal">
+                <h2>Technical Skills</h2>
+                <div class="skills-grid reveal-group">
+                    <div class="skill-card reveal-item tilt shine">
+                        <h3>Programming</h3>
+                        <p>Python, R, SAS, VBA</p>
+                    </div>
+                    <div class="skill-card reveal-item tilt shine">
+                        <h3>Databases</h3>
+                        <p>MySQL, PostgreSQL, MS SQL Server, MongoDB, MS Access</p>
+                    </div>
+                    <div class="skill-card reveal-item tilt shine">
+                        <h3>Analytics</h3>
+                        <p>Advanced Excel, R Studio, Tidyverse, SQLite, Pandas, NumPy, ProcSQL, SAS Macro</p>
+                    </div>
+                    <div class="skill-card reveal-item tilt shine">
+                        <h3>Visualization</h3>
+                        <p>Tableau, Microsoft Power BI, QuickSight, Spotfire, Lucidchart, Plotly, Matplotlib, ggplot2, Visual Studio</p>
+                    </div>
+                    <div class="skill-card reveal-item tilt shine">
+                        <h3>Clinical Standards</h3>
+                        <p>HL7-v2/v3, ICD-10, SNOMED-CT, HIPAA, FHIR, OMOP, HEDIS, LOINC, EDI, EPIC, Cerner</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="experience" class="section reveal">
+                <h2>Professional Experience</h2>
+                <div class="timeline">
+                    <article class="role">
+                        <h3>Health Informaticist, CyncHealth Advisors, Inc., La Vista, NE</h3>
+                        <time>Feb 2024 - Present</time>
+                        <ul>
+                            <li>Maintained health information systems, including quality scorecards, PDMP, and MES reporting</li>
+                            <li>Collaborated with internal teams using JIRA</li>
+                            <li>Designed and optimized ADT encounter, laboratory, and service utilization reports</li>
+                            <li>Led end-to-end AWS Glue DataBrew workflows</li>
+                            <li>Engineered complex Amazon Redshift SQL queries</li>
+                            <li>Engineered a custom Python HL7 parser</li>
+                            <li>Designed AWS Lambda functions</li>
+                            <li>Leveraged SDOH/HRSN data</li>
+                            <li>Built key pieces of a user-facing interactive analytics platform</li>
+                        </ul>
+                    </article>
+                    <article class="role">
+                        <h3>Data Analyst III, BlueCross BlueShield of South Carolina, Columbia, SC</h3>
+                        <time>Jul 2023 - Feb 2024</time>
+                        <ul>
+                            <li>Developed and executed advanced SAS scripts</li>
+                            <li>Enhanced script efficiency using SAS Macro</li>
+                            <li>Streamlined and automated over 2,500 Excel reports using VBA macros</li>
+                            <li>Constructed dynamic Tableau scorecard dashboards</li>
+                            <li>Created multiple ad-hoc reports</li>
+                        </ul>
+                    </article>
+                    <article class="role">
+                        <h3>Graduate Assistant (Research and Teaching), Northeastern University, Boston, MA</h3>
+                        <time>Mar 2022 - Apr 2023</time>
+                        <ul>
+                            <li>Assisted in stakeholder analysis for an Alzheimer's care project</li>
+                            <li>Supervised and taught labs for 250 students in Computer Science and its Applications</li>
+                        </ul>
+                    </article>
+                    <article class="role">
+                        <h3>Computational Biologist (Summer Intern), Takeda Pharmaceuticals, Boston, MA</h3>
+                        <time>May 2022 - Aug 2022</time>
+                        <ul>
+                            <li>Explored Takeda's Cis-Regulator Elements database</li>
+                            <li>Implemented JDBC connection to Amazon Athena</li>
+                            <li>Developed a prototype CREdb interface application using R-Shiny and SQL</li>
+                        </ul>
+                    </article>
+                    <article class="role">
+                        <h3>Transportation Specialist, Amazon (ATS), Hyderabad, India</h3>
+                        <time>Jul 2020 - Jul 2021</time>
+                        <ul>
+                            <li>Automated Excel sheets using macros/VBA</li>
+                            <li>Promoted as a Subject Matter Expert</li>
+                            <li>Created advanced QuickSight dashboards</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section id="projects" class="section reveal">
+                <h2>Projects</h2>
+                <div class="projects-grid reveal-group">
+                    <div class="project-card reveal-item tilt shine">
+                        <h3>Predicting Mental Health Status for Employees in Tech</h3>
+                        <p class="meta">Nov 2022 - Dec 2022</p>
+                        <p>Designed and executed a machine learning project in R using Logistic Regression, KNN, Decision Trees, and SVM. Achieved 86% accuracy.</p>
+                    </div>
+                    <div class="project-card reveal-item tilt shine">
+                        <h3>Personalized Sleep Tracking Algorithm</h3>
+                        <p class="meta">Nov 2022 - Dec 2022</p>
+                        <p>Developed a machine learning algorithm on Jupyter Notebook using accelerometer data. Achieved 96% accuracy.</p>
+                    </div>
+                    <div class="project-card reveal-item tilt shine">
+                        <h3>Insurance Payment Data Analysis</h3>
+                        <p class="meta">Feb 2022 - Apr 2022</p>
+                        <p>Analyzed Medicare data using R and MS SQL, uncovering disparities using ICD-10 codes.</p>
+                    </div>
+                    <div class="project-card reveal-item tilt shine">
+                        <h3>Food Delivery Database Management System</h3>
+                        <p class="meta">Nov 2021 - Dec 2021</p>
+                        <p>Developed and optimized a MySQL database, achieving 100% CRUD accuracy and a 6% improvement in query time.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="education" class="section reveal">
+                <h2>Education</h2>
+                <div class="edu-grid reveal-group">
+                    <div class="edu-card reveal-item tilt shine">
+                        <h3>Master of Science in Health Informatics</h3>
+                        <p>Northeastern University, Boston, MA</p>
+                        <p class="meta">Sep 2021 - Apr 2023 | GPA: 3.78</p>
+                    </div>
+                    <div class="edu-card reveal-item tilt shine">
+                        <h3>Bachelor of Pharmaceutical Sciences</h3>
+                        <p>Geethanjali College of Pharmacy</p>
+                        <p class="meta">Aug 2015 - May 2019 | GPA: 3.65</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="resume" class="section reveal">
+                <div class="resume-cta">
+                    <h2>Resume</h2>
+                    <p class="meta">Download the full PDF for detailed experience and coursework.</p>
+                    <a href="Srineet_Srigiri_Resume.pdf" download class="btn primary">Download Resume PDF</a>
+                </div>
+            </section>
+
+            <section id="contact" class="section reveal">
+                <h2>Contact</h2>
+                <div class="contact-grid reveal-group">
+                    <div class="contact-card reveal-item tilt shine">
+                        <strong>Phone</strong>
+                        <p class="meta">(857) 437-9521</p>
+                    </div>
+                    <div class="contact-card reveal-item tilt shine">
+                        <strong>Email</strong>
+                        <p class="meta"><a href="mailto:srineet.665@gmail.com">srineet.665@gmail.com</a></p>
+                    </div>
+                    <div class="contact-card reveal-item tilt shine">
+                        <strong>LinkedIn</strong>
+                        <p class="meta"><a href="https://linkedin.com/in/srineet-srigiri">LinkedIn Profile</a></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Srineet Srigiri</p>
+        </footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
