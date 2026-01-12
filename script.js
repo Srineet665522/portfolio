@@ -36,6 +36,7 @@ const state = {
     density: 38
 };
 
+
 function resize() {
     state.width = window.innerWidth;
     state.height = window.innerHeight;
@@ -56,7 +57,7 @@ function buildParticle(baseX, baseY, isMicro) {
         size,
         depth,
         alpha: isMicro ? 0.04 + Math.random() * 0.16 : 0.12 + Math.random() * 0.32,
-        hue: 212 + Math.random() * 24,
+        hue: 44 + Math.random() * 14,
         speed: 0.4 + Math.random() * 0.9,
         wobble: Math.random() * Math.PI * 2,
         flowX: (Math.random() - 0.5) * 0.05,
